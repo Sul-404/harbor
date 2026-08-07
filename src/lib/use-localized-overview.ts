@@ -32,7 +32,7 @@ export function useLocalizedOverview(meta: Meta): string | undefined {
       if (alive) setOverview(o ?? meta.description);
     };
 
-    fetchOverview();
+    void fetchOverview();
     return () => {
       alive = false;
     };

@@ -11,6 +11,7 @@ import { fetchTvdbArtwork } from "@/lib/providers/tvdb-proxy";
 import { tmdbAnimeLogo, tmdbIdFromImdb, tmdbImdbId, tmdbLogo } from "@/lib/providers/tmdb";
 import { shouldLocalizePosters } from "@/lib/providers/tmdb/tmdb-image-lang";
 import { getTitleLogo } from "@/lib/title-logo";
+import { loadStoredSettings } from "@/lib/settings/load";
 
 const CACHE_MAX = 1200;
 const cache = new Map<string, string | undefined>();
@@ -22,8 +23,6 @@ registerCache("logo:inflight", () => inflight.size);
 registerEvictable("logo", () => {
   inflight.clear();
 });
-
-import { loadStoredSettings } from "@/lib/settings/load";
 
 const isAnimeLogoId = (id: string) => /^(kitsu|mal|anilist|anidb):/.test(id);
 
